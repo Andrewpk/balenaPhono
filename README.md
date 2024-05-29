@@ -3,6 +3,11 @@
 
 balenaPhono is a project for Raspberry Pi that takes the audio output from a turntable or any other audio device and creates a shoutcast/icecast network stream. This project is great for anyone looking for a cheap and simple way to play vinyl on [Sonos](https://www.sonos.com/en-us/home) or [Ikea Symfonisk](https://www.ikea.com/us/en/cat/wi-fi-speakers-46194/) speakers.
 
+> [!CAUTION]
+> Updated: 5/29/2024
+> 
+> wifi-connect block has been removed. Please note that wifi-connect in balenaPhono was broken. wifi-connect will not retain your wifi settings between restarts requiring you to go through the setup again after every restart. For a system that restarts every 24 hours... that is no good! I could not find a configuration of wifi-connect that would fix this undesired behavior so I removed it. You will have to setup wifi when you create the device image or [manually later](https://docs.balena.io/reference/OS/network/). I welcome anyone more familiar with balena wifi-connect to fix and create a pull request. For now... no wifi-connect.   
+
 ### _*UPDATE! 1/3/2024*_:
 * There are breaking changes.
 * The stream mount point is now named phono.mp3 by default. You can change it by setting `DARKICE_MOUNT_POINT` and `ICECAST_MOUNT_POINT` to 'your-cool-mount.mp3'. __Existing Sonos Stations and browser bookmarks will need to be updated.__
@@ -86,10 +91,6 @@ Running this project is as simple as deploying it to a balenaCloud application. 
 | Variable | Example Value | Note |
 |---|---|---|
 | BYPASS_DEVICE_CHECK | true | To bypass the automagical DARKICE_DEVICE setup, set this variable to `true` (be sure to also set DARKICE_DEVICE to match your audio hardware.) | 
-| PORTAL_SSID | balenaPhono | Wifi-connect captive portal SSID **Check out [wifi-connect](https://github.com/balenablocks/wifi-connect) page for additional variables. |
-| PORTAL_PASSPHRASE | balenaPhono | Wifi-connect captive portal Passphrase |
-| PORTAL_LISTENING_PORT | 8000 | Port the darkice stream is sent to. *Changed from the default port 80 due to conflict with Icecast server |
-| CHECK_CONN_FREQ | 120 | This is the wifi-connect polling wait time in seconds. The default is 120 seconds, I usually set mine to 3000.  |
 | REBOOT_TIME | 4 | Default is 4 (reboot every 24 hours at [4:00am](https://github.com/SamEureka/balenaPhono/issues/5) in the `America/Los_Angeles` timezone). Acceptable values are 0 through 23 representing the hour you want the device to reboot every day. Darkice audio streams have a tendency to get corrupted after a few days of up time. A python script triggered by cron reboots the host once a day to keep things clean. Looking for a better way... if you have ideas. |
 | TZ | `America/Los_Angeles` | Sets the timezone. Look up your timezone [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List). Default is `America/Los_Angeles` |
 | ICECAST_LOCATION | Interwebs | Where your stream is hosted from or where you are located. |
