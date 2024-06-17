@@ -36,10 +36,7 @@ assets:
         https://raw.githubusercontent.com/SamEureka/balenaPhono/main/logo.png
 data:
   applicationEnvironmentVariables:
-    # - PORTAL_SSID: balenaPhono
-    # - PORTAL_PASSPHRASE: balenaPhono
-    # - PORTAL_LISTENING_PORT: 8000
-    # - CHECK_CONN_FREQ: 120
+    # - BYPASS_DEVICE_CHECK: false
     # - REBOOT_TIME: 4
     # - TZ: America/Los_Angeles
     # - ICECAST_LOCATION: Interwebs
@@ -76,4 +73,4 @@ data:
     - raspberry-pi2
     - raspberrypi3
     - raspberrypi4-64
-version: 3.1.2
+version: 4.0.1
