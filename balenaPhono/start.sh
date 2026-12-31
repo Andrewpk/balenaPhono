@@ -59,6 +59,7 @@ echo "Nightly reboot: hour ${REBOOT_TIME:-4}, minute ${INCREMENT:-0}. The time i
 keep_running crond -f &
 
 # Icecast
+set_passwords /data/admin-password
 write_icecast_config /etc/icecast.xml
 keep_running icecast -c /etc/icecast.xml &
 sleep 2

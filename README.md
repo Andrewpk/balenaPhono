@@ -117,10 +117,10 @@ You only need `TZ`. The defaults work for everything else.
 | ICECAST_LOCATION | Interwebs | Where your stream is hosted from or where you are located. |
 | ICECAST_ADMIN_EMAIL | balenaAdmin@localhost | Used for the Icecast status page, doesn't need to be real |
 | ICECAST_CLIENTS | 10 | How many clients can connect to your stream. Keep it low if you are using a Pi Zero |
-| ICECAST_SOURCE_PASSWORD | b@13n4! | Password used by Darkice to connect to Icecast. |
-| ICECAST_RELAY_PASSWORD | b@13n4! | Not exactly sure what this one is for. You can change it with this device variable! |
+| ICECAST_SOURCE_PASSWORD | random | Password used by Darkice to connect to Icecast. You only need to set it if something else also streams to this Icecast server. |
+| ICECAST_RELAY_PASSWORD | random | Lets another Icecast server copy your stream. You only need to set it if you use that. |
 | ICECAST_ADMIN_NAME | balenaAdmin | Username for logging into the admin portal. |
-| ICECAST_ADMIN_PASSWORD | b@13n4-@dm1n! | Password for the admin portal |
+| ICECAST_ADMIN_PASSWORD | random | Password for the admin portal at `http://<device-ip>/admin/`. To find the random one, look for `Icecast admin login` in the logs after a restart. |
 | ICECAST_HOSTNAME | balenaPhono | Hostname for the Icecast server |
 | ICECAST_PORT | 80 | Port that Icecast server listens on. |
 | ICECAST_MOUNT_POINT | phono.mp3 | The last part of the stream address. Should end in .mp3 for MP3 streams and .ogg for Ogg Vorbis encoding |
@@ -149,6 +149,10 @@ You only need `TZ`. The defaults work for everything else.
 > Updated: 5/29/2024
 > 
 > wifi-connect block has been removed. Please note that wifi-connect in balenaPhono was broken. wifi-connect will not retain your wifi settings between restarts requiring you to go through the setup again after every restart. For a system that restarts every 24 hours... that is no good! I could not find a configuration of wifi-connect that would fix this undesired behavior so I removed it. You will have to setup wifi when you create the device image or [manually later](https://docs.balena.io/reference/OS/network/). I welcome anyone more familiar with balena wifi-connect to fix and create a pull request. For now... no wifi-connect.   
+
+### _*UPDATE! 5.2.0*_:
+* The default passwords are gone, because anyone could read them here. Passwords you haven't set yourself are now random. The admin password is in the logs after each start, and stays the same after a restart or an update.
+* If something else streams to your Icecast server with the old default password, set `ICECAST_SOURCE_PASSWORD`.
 
 ### _*UPDATE! 5.1.0*_:
 * The port, password, mount point and stream name only need to be set once, with the `ICECAST_` variables. If you set the `DARKICE_` ones too they still work. If you had only set `ICECAST_MOUNT_POINT`, it now changes the stream address.
