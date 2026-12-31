@@ -8,11 +8,18 @@ balenaPhono is a project for Raspberry Pi that takes the audio output from a tur
 > 
 > wifi-connect block has been removed. Please note that wifi-connect in balenaPhono was broken. wifi-connect will not retain your wifi settings between restarts requiring you to go through the setup again after every restart. For a system that restarts every 24 hours... that is no good! I could not find a configuration of wifi-connect that would fix this undesired behavior so I removed it. You will have to setup wifi when you create the device image or [manually later](https://docs.balena.io/reference/OS/network/). I welcome anyone more familiar with balena wifi-connect to fix and create a pull request. For now... no wifi-connect.   
 
+### _*UPDATE! 5.0.0*_:
+* The image is now about 25MB instead of about 470MB. It uses the official Alpine Linux image, because the old balenalib images no longer get updates.
+* There is one container instead of two. The nightly reboot now runs inside the main container.
+* All device variables keep their names and defaults. The one format no longer supported is `mp2`.
+* USB audio devices that can only record are now found, a second USB audio device no longer breaks the startup, and `BYPASS_DEVICE_CHECK` works without a USB device.
+* Icecast and Darkice are restarted if either one stops.
+
 ### _*UPDATE! 1/3/2024*_:
 * There are breaking changes.
 * The stream mount point is now named phono.mp3 by default. You can change it by setting `DARKICE_MOUNT_POINT` and `ICECAST_MOUNT_POINT` to 'your-cool-mount.mp3'. __Existing Sonos Stations and browser bookmarks will need to be updated.__
 * I have updated the startup script. It will now attempt to discover your USB Audio device and set the `DARKICE_DEVICE` variable. The detection logic is not :100: accurate, you may need to adjust.
-* The rough flow of the detection is: Look for a USB Audio Device (and ignore HDMI Audio), then find the card and device numbers, create the device slug from the discovered numbers. If the variable is already set and matches the detected device the stream will start. If the detection is flawed you can create a `BYPASS_DEVICE_CHECK` variable and then set `DARKICE_DEVICE` manually.
+* The rough flow of the detection is: List the USB devices that can record. If `DARKICE_DEVICE` is one of them it is used, otherwise the first one is. There is always one stream, even with several devices. If the detection is flawed, or your sound card isn't USB, set `BYPASS_DEVICE_CHECK` to `true` and set `DARKICE_DEVICE` manually. To see your devices run `arecord -l` in the container's terminal.
 
 ---
 ### Equipment needed:
@@ -82,7 +89,7 @@ Running this project is as simple as deploying it to a balenaCloud application. 
 
 ### Additional setup (not required)
 
-  #### Balena Booter
+  #### Nightly reboot
   - Use the `REBOOT_TIME` variable to specify the hour of the day you would like balenaPhono to reboot. This keeps the darkice stream from becoming unstable over time. Acceptable values are 0 through 23 representing the hour you want the device to reboot every day. 
 
 ---
@@ -91,8 +98,8 @@ Running this project is as simple as deploying it to a balenaCloud application. 
 | Variable | Example Value | Note |
 |---|---|---|
 | BYPASS_DEVICE_CHECK | true | To bypass the automagical DARKICE_DEVICE setup, set this variable to `true` (be sure to also set DARKICE_DEVICE to match your audio hardware.) | 
-| REBOOT_TIME | 4 | Default is 4 (reboot every 24 hours at [4:00am](https://github.com/SamEureka/balenaPhono/issues/5) in the `America/Los_Angeles` timezone). Acceptable values are 0 through 23 representing the hour you want the device to reboot every day. Darkice audio streams have a tendency to get corrupted after a few days of up time. A python script triggered by cron reboots the host once a day to keep things clean. Looking for a better way... if you have ideas. |
-| TZ | `America/Los_Angeles` | Sets the timezone. Look up your timezone [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List). Default is `America/Los_Angeles` |
+| REBOOT_TIME | 4 | Default is 4 (reboot every 24 hours at [4:00am](https://github.com/SamEureka/balenaPhono/issues/5) in the timezone set with `TZ`). Acceptable values are 0 through 23 representing the hour you want the device to reboot every day. Darkice audio streams have a tendency to get corrupted after a few days of up time. A small script triggered by cron reboots the host once a day to keep things clean. Looking for a better way... if you have ideas. |
+| TZ | `America/Los_Angeles` | Sets the timezone. Look up your timezone [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List). Default is UTC |
 | ICECAST_LOCATION | Interwebs | Where your stream is hosted from or where you are located. |
 | ICECAST_ADMIN_EMAIL | balenaAdmin@localhost | Used for the Icecast status page, doesn't need to be real |
 | ICECAST_CLIENTS | 10 | How many clients can connect to your stream. Keep it low if you are using a Pi Zero |
@@ -114,7 +121,7 @@ Running this project is as simple as deploying it to a balenaCloud application. 
 | DARKICE_BITS_PER_SAMPLE | 16 | Bits per sample. You shouldn't need to change this one either. |
 | DARKICE_CHANNEL | 2 | How many channels. 2 for stereo... 1 for mono |
 | DARKICE_BITRATE_MODE | cbr | Accepts cbr, abr, vbr. Read the [man page](http://manpages.ubuntu.com/manpages/bionic/man5/darkice.cfg.5.html) for more info |
-| DARKICE_FORMAT | mp3 | Format of the stream sent to the IceCast2 server. Supported formats  are  'vorbis', 'opus', 'mp3', 'mp2', 'aac' and 'aacp' |
+| DARKICE_FORMAT | mp3 | Format of the stream sent to the IceCast2 server. Supported formats are 'mp3', 'vorbis' and 'opus' |
 | DARKICE_BITRATE | 320 | Bit rate to encode to in kBits / sec (e.g. 320). Only used when cbr or abr bitrate modes are specified. |
 | DARKICE_SERVER | localhost | Icecast server address or url |
 | DARKICE_PORT | 80 | Icecast port. Needs to be the same as ICECAST_PORT |
