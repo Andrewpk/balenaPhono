@@ -36,7 +36,7 @@ balenaPhono is a project for Raspberry Pi that takes the audio output from a tur
 #### One click install: 
 Running this project is as simple as deploying it to a balenaCloud application. You can deploy it in one click by using the button below:
 
-[![balena deploy button](https://www.balena.io/deploy.svg)](https://dashboard.balena-cloud.com/deploy?repoUrl=https://github.com/SamEureka/balenaPhono)
+[![balena deploy button](https://www.balena.io/deploy.svg)](https://dashboard.balena-cloud.com/deploy?repoUrl=https://github.com/Andrewpk/balenaPhono)
 
 #### Balena Deploy method:
 1. Ensure you have git and the balena-cli installed and logged into balenaCloud ([INSTRUCTIONS HERE](https://docs.balena.io/learn/getting-started/raspberry-pi/python/#install-the-balena-cli))
@@ -45,7 +45,7 @@ Running this project is as simple as deploying it to a balenaCloud application. 
 
 4. Add a new device to your fleet and provision your hardware using balenaEtcher or similar software. ([INSTRUCTIONS HERE](https://docs.balena.io/learn/getting-started/raspberry-pi/python/#add-a-device-and-download-os))
 
-5. Clone this repo `git clone https://github.com/SamEureka/balenaPhono.git`
+5. Clone this repo `git clone https://github.com/Andrewpk/balenaPhono.git`
 
 6. Change into the balenaPhono directory `cd balenaPhono`
 
