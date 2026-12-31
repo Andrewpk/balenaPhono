@@ -11,7 +11,7 @@ Setup takes about 30 minutes, and much of that is waiting for downloads.
 
 You need:
 * A Raspberry Pi with wifi or ethernet, and its power supply. A Pi Zero also needs a micro USB to USB-A (OTG) adapter for the turntable.
-* A microSD card, 4GB or larger. __Everything on it will be erased.__
+* A microSD card, 2GB or larger. __Everything on it will be erased.__
 * A turntable with USB output, or any other player with a [USB phono preamp](https://www.amazon.com/s?k=usb+phono+preamp) or [USB audio capture card](https://www.amazon.com/s?k=usb+audio+capture+card). The turntable I use: audio-technica [AT-LP60XUSB](https://www.audio-technica.com/en-us/turntables/best-for/new-to-vinyl/at-lp60xusb)
 * A free [balenaCloud account](https://dashboard.balena-cloud.com/signup)
 * [balenaEtcher](https://etcher.balena.io/) installed on your computer
