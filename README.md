@@ -150,6 +150,9 @@ You only need `TZ`. The defaults work for everything else.
 > 
 > wifi-connect block has been removed. Please note that wifi-connect in balenaPhono was broken. wifi-connect will not retain your wifi settings between restarts requiring you to go through the setup again after every restart. For a system that restarts every 24 hours... that is no good! I could not find a configuration of wifi-connect that would fix this undesired behavior so I removed it. You will have to setup wifi when you create the device image or [manually later](https://docs.balena.io/reference/OS/network/). I welcome anyone more familiar with balena wifi-connect to fix and create a pull request. For now... no wifi-connect.   
 
+### _*UPDATE! 5.2.1*_:
+* Fixes Darkice not reaching Icecast (`connect error [111]` in the logs) on systems where `localhost` is an IPv6 address.
+
 ### _*UPDATE! 5.2.0*_:
 * The default passwords are gone, because anyone could read them here. Passwords you haven't set yourself are now random. The admin password is in the logs after each start, and stays the same after a restart or an update.
 * If something else streams to your Icecast server with the old default password, set `ICECAST_SOURCE_PASSWORD`.
