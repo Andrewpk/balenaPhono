@@ -7,7 +7,7 @@ post-provisioning: >-
   ### Using balenaPhono with Sonos
 
 
-    - The balenaPhono startup script will attempt to discover your sound device and set it automagicaly. If the detection fails you may need to bypass the detection and set the DARKICE_DEVICE variable manually. See the repository [README](https://github.com/SamEureka/balenaPhono/blob/main/README.md) on Github. 
+    - The balenaPhono startup script will attempt to discover your sound device and set it automagicaly. If the detection fails you may need to bypass the detection and set the DARKICE_DEVICE variable manually. See the repository [README](https://github.com/Andrewpk/balenaPhono/blob/main/README.md) on Github. 
 
     1. Get the local ip address for your device from the balenaCloud console.
 
@@ -28,12 +28,12 @@ assets:
   repository:
     type: blob.asset
     data:
-      url: 'https://github.com/SamEureka/balenaPhono'
+      url: 'https://github.com/Andrewpk/balenaPhono'
   logo:
     type: blob.asset
     data:
       url: >-
-        https://raw.githubusercontent.com/SamEureka/balenaPhono/main/logo.png
+        https://raw.githubusercontent.com/Andrewpk/balenaPhono/main/logo.png
 data:
   applicationEnvironmentVariables:
     # - BYPASS_DEVICE_CHECK: false
