@@ -1,0 +1,13 @@
+# The file types Icecast serves from its web and admin pages
+application/json	json
+application/ogg		ogx
+audio/aac		aac
+audio/mpeg		mp3
+audio/ogg		ogg oga
+audio/x-mpegurl		m3u
+application/xspf+xml	xspf
+image/png		png
+image/x-icon		ico
+text/css		css
+text/html		html htm
+text/plain		txt
