@@ -4,26 +4,19 @@ type: sw.application
 description: >-
   balenaPhono is a project for Raspberry Pi that takes the audio output from a turntable or any other audio device and creates a shoutcast/icecast network stream. This project is great for anyone looking for a cheap and simple way to play vinyl on Sonos speakers.
 post-provisioning: >-
-  ### Using balenaPhono with Sonos
+  ### Next steps
 
 
-    - The balenaPhono startup script will attempt to discover your sound device and set it automagicaly. If the detection fails you may need to bypass the detection and set the DARKICE_DEVICE variable manually. See the repository [README](https://github.com/Andrewpk/balenaPhono/blob/main/README.md) on Github. 
+    1. Click **Add device**, enter your wifi details, and flash the image to a microSD card. The card will be erased.
 
-    1. Get the local ip address for your device from the balenaCloud console.
+    2. Put the card in the Pi, plug in your turntable's USB cable, and connect the power.
 
-    #### Using the iPhone or Android app 
-    1.  Download the Sonos App. [Sonos Downloads](https://support.sonos.com/en-us/downloads) (Tested with Sonos S1 Controller App)
-    
-    2. Tap into - Browse > TuneIn > My Radio Stations
+    3. Add a device variable named `TZ` with your timezone, for example `America/Los_Angeles`. The Pi restarts at 4am every night.
 
-    3. On the My Radio Stations page tap the top `...` and then tap `Add New Radio Station`
+    4. Start a record and open `http://<device-ip>/phono.mp3` in a browser. The local IP address is on the device's page.
 
-    4. In the 'Streaming URL' field enter `http://<device-ip>/phono.mp3` and in the 'Station Name' field enter `balenaPhono` then tap 'OK' 
 
-    #### Using the Unofficial Sonos Controller For Linux
-    1. From the menu bar select - Player > Play URL
-
-    2. Enter `http://<device-ip>/phono.mp3` in the field and click 'OK'
+    To add it to Sonos or fix a problem, see the [README](https://github.com/Andrewpk/balenaPhono#readme).
 assets:
   repository:
     type: blob.asset
