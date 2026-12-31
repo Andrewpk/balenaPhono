@@ -1,10 +1,32 @@
 ## balenaPhono/config.sh ##
 # Writes the Icecast and Darkice config files. Every value comes from a balena
 # device variable, or from the default next to it when the variable isn't set.
+# Call set_passwords first, passwords have no default.
 
 # Escape the characters that have a special meaning in XML
 xml() {
   printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'
+}
+
+random_password() {
+  tr -dc 'a-zA-Z0-9' < /dev/urandom | head -c 16
+}
+
+# set_passwords <file>
+# Make a random password for each one that isn't set. The admin password is kept
+# in the file so it stays the same after a restart or an update.
+set_passwords() {
+  : "${ICECAST_SOURCE_PASSWORD:=${DARKICE_PASSWORD:-$(random_password)}}"
+  : "${ICECAST_RELAY_PASSWORD:=$(random_password)}"
+  [ -z "$ICECAST_ADMIN_PASSWORD" ] || return 0
+
+  ICECAST_ADMIN_PASSWORD=$(cat "$1" 2>/dev/null)
+  if [ -z "$ICECAST_ADMIN_PASSWORD" ]; then
+    ICECAST_ADMIN_PASSWORD=$(random_password)
+    (umask 077 && echo "$ICECAST_ADMIN_PASSWORD" > "$1") ||
+      echo "Can't save the admin password, it will change at the next start"
+  fi
+  echo "Icecast admin login: ${ICECAST_ADMIN_NAME:-balenaAdmin}, password: $ICECAST_ADMIN_PASSWORD"
 }
 
 # write_icecast_config <file>
@@ -29,10 +51,10 @@ write_icecast_config() {
     </limits>
 
     <authentication>
-        <source-password>$(xml "${ICECAST_SOURCE_PASSWORD:-b@13n4!}")</source-password>
-        <relay-password>$(xml "${ICECAST_RELAY_PASSWORD:-b@13n4!}")</relay-password>
+        <source-password>$(xml "$ICECAST_SOURCE_PASSWORD")</source-password>
+        <relay-password>$(xml "$ICECAST_RELAY_PASSWORD")</relay-password>
         <admin-user>$(xml "${ICECAST_ADMIN_NAME:-balenaAdmin}")</admin-user>
-        <admin-password>$(xml "${ICECAST_ADMIN_PASSWORD:-b@13n4-@dm1n!}")</admin-password>
+        <admin-password>$(xml "$ICECAST_ADMIN_PASSWORD")</admin-password>
     </authentication>
 
     <listen-socket>
@@ -105,7 +127,7 @@ format = ${DARKICE_FORMAT:-mp3}
 bitrate = ${DARKICE_BITRATE:-320}
 server = ${DARKICE_SERVER:-localhost}
 port = ${DARKICE_PORT:-${ICECAST_PORT:-80}}
-password = ${DARKICE_PASSWORD:-${ICECAST_SOURCE_PASSWORD:-b@13n4!}}
+password = ${DARKICE_PASSWORD:-$ICECAST_SOURCE_PASSWORD}
 mountPoint = ${mount_point#/}
 name = ${DARKICE_NAME:-${ICECAST_STREAM_NAME:-balenaPhono}}
 EOF

@@ -1,9 +1,14 @@
 version: '2'
+volumes:
+  data:
 services:
   balenaPhono:
     build: ./balenaPhono
     network_mode: host
     restart: always
+    volumes:
+      # Keeps the generated admin password
+      - data:/data
     # Needed for realtime priority and to see USB devices plugged in later
     privileged: true
     labels:
