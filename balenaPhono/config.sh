@@ -80,7 +80,10 @@ EOF
 }
 
 # write_darkice_config <file> <sound device>
+# Darkice has to match Icecast, so it uses the Icecast settings unless a DARKICE_
+# variable overrides them.
 write_darkice_config() {
+  mount_point="${DARKICE_MOUNT_POINT:-${ICECAST_MOUNT_POINT:-phono.mp3}}"
   cat > "$1" <<EOF
 [general]
 duration = ${DARKICE_DURATION:-0}
@@ -101,9 +104,9 @@ bitrateMode = ${DARKICE_BITRATE_MODE:-cbr}
 format = ${DARKICE_FORMAT:-mp3}
 bitrate = ${DARKICE_BITRATE:-320}
 server = ${DARKICE_SERVER:-localhost}
-port = ${DARKICE_PORT:-80}
-password = ${DARKICE_PASSWORD:-b@13n4!}
-mountPoint = ${DARKICE_MOUNT_POINT:-phono.mp3}
-name = ${DARKICE_NAME:-balenaPhono}
+port = ${DARKICE_PORT:-${ICECAST_PORT:-80}}
+password = ${DARKICE_PASSWORD:-${ICECAST_SOURCE_PASSWORD:-b@13n4!}}
+mountPoint = ${mount_point#/}
+name = ${DARKICE_NAME:-${ICECAST_STREAM_NAME:-balenaPhono}}
 EOF
 }
