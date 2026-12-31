@@ -8,6 +8,9 @@ balenaPhono is a project for Raspberry Pi that takes the audio output from a tur
 > 
 > wifi-connect block has been removed. Please note that wifi-connect in balenaPhono was broken. wifi-connect will not retain your wifi settings between restarts requiring you to go through the setup again after every restart. For a system that restarts every 24 hours... that is no good! I could not find a configuration of wifi-connect that would fix this undesired behavior so I removed it. You will have to setup wifi when you create the device image or [manually later](https://docs.balena.io/reference/OS/network/). I welcome anyone more familiar with balena wifi-connect to fix and create a pull request. For now... no wifi-connect.   
 
+### _*UPDATE! 5.1.0*_:
+* The port, password, mount point and stream name only need to be set once, with the `ICECAST_` variables. If you set the `DARKICE_` ones too they still work. If you had only set `ICECAST_MOUNT_POINT`, it now changes the stream address.
+
 ### _*UPDATE! 5.0.0*_:
 * The image is now about 25MB instead of about 470MB. It uses the official Alpine Linux image, because the old balenalib images no longer get updates.
 * There is one container instead of two. The nightly reboot now runs inside the main container.
@@ -17,7 +20,7 @@ balenaPhono is a project for Raspberry Pi that takes the audio output from a tur
 
 ### _*UPDATE! 1/3/2024*_:
 * There are breaking changes.
-* The stream mount point is now named phono.mp3 by default. You can change it by setting `DARKICE_MOUNT_POINT` and `ICECAST_MOUNT_POINT` to 'your-cool-mount.mp3'. __Existing Sonos Stations and browser bookmarks will need to be updated.__
+* The stream mount point is now named phono.mp3 by default. You can change it by setting `ICECAST_MOUNT_POINT` to 'your-cool-mount.mp3'. __Existing Sonos Stations and browser bookmarks will need to be updated.__
 * I have updated the startup script. It will now attempt to discover your USB Audio device and set the `DARKICE_DEVICE` variable. The detection logic is not :100: accurate, you may need to adjust.
 * The rough flow of the detection is: List the USB devices that can record. If `DARKICE_DEVICE` is one of them it is used, otherwise the first one is. There is always one stream, even with several devices. If the detection is flawed, or your sound card isn't USB, set `BYPASS_DEVICE_CHECK` to `true` and set `DARKICE_DEVICE` manually. To see your devices run `arecord -l` in the container's terminal.
 
@@ -103,13 +106,13 @@ Running this project is as simple as deploying it to a balenaCloud application. 
 | ICECAST_LOCATION | Interwebs | Where your stream is hosted from or where you are located. |
 | ICECAST_ADMIN_EMAIL | balenaAdmin@localhost | Used for the Icecast status page, doesn't need to be real |
 | ICECAST_CLIENTS | 10 | How many clients can connect to your stream. Keep it low if you are using a Pi Zero |
-| ICECAST_SOURCE_PASSWORD | b@13n4! | Password used by Darkice to connect to Icecast. Must be the same as DARKICE_PASSWORD |
+| ICECAST_SOURCE_PASSWORD | b@13n4! | Password used by Darkice to connect to Icecast. |
 | ICECAST_RELAY_PASSWORD | b@13n4! | Not exactly sure what this one is for. You can change it with this device variable! |
 | ICECAST_ADMIN_NAME | balenaAdmin | Username for logging into the admin portal. |
 | ICECAST_ADMIN_PASSWORD | b@13n4-@dm1n! | Password for the admin portal |
 | ICECAST_HOSTNAME | balenaPhono | Hostname for the Icecast server |
-| ICECAST_PORT | 80 | Port that Icecast server listens on. Needs to be the same as DARKICE_PORT |
-| ICECAST_MOUNT_POINT | phono.mp3 | Should end in .mp3 for MP3 streams and .ogg for Ogg Vorbis encoding |
+| ICECAST_PORT | 80 | Port that Icecast server listens on. |
+| ICECAST_MOUNT_POINT | phono.mp3 | The last part of the stream address. Should end in .mp3 for MP3 streams and .ogg for Ogg Vorbis encoding |
 | ICECAST_STREAM_NAME | balenaPhono | Name of your stream. |
 | ICECAST_STREAM_DESC | A stream from AUX/Phono | Description of your stream. |
 | ICECAST_GENRE | Vinyl | The genre of your stream. |
@@ -124,10 +127,10 @@ Running this project is as simple as deploying it to a balenaCloud application. 
 | DARKICE_FORMAT | mp3 | Format of the stream sent to the IceCast2 server. Supported formats are 'mp3', 'vorbis' and 'opus' |
 | DARKICE_BITRATE | 320 | Bit rate to encode to in kBits / sec (e.g. 320). Only used when cbr or abr bitrate modes are specified. |
 | DARKICE_SERVER | localhost | Icecast server address or url |
-| DARKICE_PORT | 80 | Icecast port. Needs to be the same as ICECAST_PORT |
-| DARKICE_PASSWORD | b@13n4! | Needs to be the same as ICECAST_SOURCE_PASSWORD |
-| DARKICE_MOUNT_POINT | phono.mp3 | Needs to be the same as ICECAST_MOUNT_POINT |
-| DARKICE_NAME | balenaPhono | Name of the stream. |
+| DARKICE_PORT | same as ICECAST_PORT | Icecast port. You only need this when Darkice streams to another Icecast server. |
+| DARKICE_PASSWORD | same as ICECAST_SOURCE_PASSWORD | Icecast source password. You only need this when Darkice streams to another Icecast server. |
+| DARKICE_MOUNT_POINT | same as ICECAST_MOUNT_POINT | Icecast mount point. You only need this when Darkice streams to another Icecast server. |
+| DARKICE_NAME | same as ICECAST_STREAM_NAME | Name of the stream. |
 | | | |
 
 
