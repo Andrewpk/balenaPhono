@@ -60,4 +60,4 @@ data:
     - raspberrypi0-2w-64
     - raspberrypi3
     - raspberrypi4-64
-version: 5.2.0
+version: 5.2.1

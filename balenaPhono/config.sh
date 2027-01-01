@@ -106,6 +106,10 @@ EOF
 # variable overrides them.
 write_darkice_config() {
   mount_point="${DARKICE_MOUNT_POINT:-${ICECAST_MOUNT_POINT:-phono.mp3}}"
+  # Icecast only listens on IPv4. "localhost" can also mean the IPv6 address ::1,
+  # and Darkice doesn't try a second address when the first one fails.
+  server="${DARKICE_SERVER:-localhost}"
+  [ "$server" != "localhost" ] || server=127.0.0.1
   cat > "$1" <<EOF
 [general]
 duration = ${DARKICE_DURATION:-0}
@@ -125,7 +129,7 @@ channel = ${DARKICE_CHANNEL:-2}
 bitrateMode = ${DARKICE_BITRATE_MODE:-cbr}
 format = ${DARKICE_FORMAT:-mp3}
 bitrate = ${DARKICE_BITRATE:-320}
-server = ${DARKICE_SERVER:-localhost}
+server = $server
 port = ${DARKICE_PORT:-${ICECAST_PORT:-80}}
 password = ${DARKICE_PASSWORD:-$ICECAST_SOURCE_PASSWORD}
 mountPoint = ${mount_point#/}
